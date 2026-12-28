@@ -21,6 +21,8 @@ One folder per package, and no package at the root.
 - `vitejs`: the `viteAssets` template function: Vite's dev server, or the built files.
 - `cmailer`: the `Mailer` interface, with AWS SES and log versions.
 - `cpubsub`: the `PubSub` interface, with in-process and Redis versions.
+- `cjobs`: background jobs kept in the app's Postgres, shared by its copies. Apps copy its
+  `migration.sql` into their own migrations.
 - `cprometheus`: a router that serves the metrics page. Off by default.
 - `cauth`: users, sessions and sign-in. Experimental and undocumented. `cauth/cauthtest`: its test
   helper, which doesn't compile.
