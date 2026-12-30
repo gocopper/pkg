@@ -31,6 +31,8 @@ One folder per package, and no package at the root.
 ## Build and test
 
 - `./scripts/check.sh` builds, vets and tests. One package: `go test ./cmailer/...`.
+- `./scripts/seen-build.sh` reads which commit is on GitHub's main and writes it to `build/`, which
+  it keeps out of git. It publishes nothing.
 - `go build ./...` and `go test ./...` fail on main: `cauth/cauthtest` calls old copper functions.
   The check leaves it out and only compiles `cauth`. A new package is picked up by itself.
 - Most packages have no tests, so also try a change in a scratch app: make one with `copper create`
