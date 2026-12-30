@@ -484,6 +484,10 @@ func (s *Svc) ValidateSession(ctx context.Context, sessionUUID, plainToken strin
 		})
 	}
 
+	if !time.Now().Before(session.ExpiresAt) {
+		return false, nil, nil
+	}
+
 	err = bcrypt.CompareHashAndPassword(session.Token, []byte(plainToken))
 	if err != nil {
 		return false, nil, nil
