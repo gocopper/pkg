@@ -168,6 +168,9 @@ func (r *Renderer) Render(w http.ResponseWriter, req *http.Request, p RenderPara
 		}
 	)
 
+	// The same URL is answered with HTML or JSON, so caches must tell the two apart.
+	w.Header().Add("Vary", "X-Inertia")
+
 	if page.Props == nil {
 		page.Props = make(map[string]any)
 	}
